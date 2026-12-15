@@ -153,8 +153,17 @@
 
   const state = {
     activeModuleId: "love",
+    deck: localStorage.getItem("tarot_deck") || "soimoi",
     reading: null
   };
+
+  function cardImgUrl(card) {
+    return `images/decks/${state.deck}/${card.id}.webp`;
+  }
+
+  function deckBackUrl() {
+    return `images/decks/${state.deck}/back.webp`;
+  }
 
   function escapeHtml(str) {
     return String(str)
@@ -164,46 +173,15 @@
       .replaceAll('"', "&quot;");
   }
 
-  function getSuitSvg(suit) {
-    switch (suit) {
-      case "major":
-        return `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="24" stroke="currentColor" stroke-width="1.6"/>
-          <circle cx="32" cy="32" r="14" stroke="currentColor" stroke-width="1.2" stroke-dasharray="3 3"/>
-          <polygon points="32,10 36.5,27.5 54,32 36.5,36.5 32,54 27.5,36.5 10,32 27.5,27.5" stroke="currentColor" stroke-width="1.5" fill="none"/>
-          <circle cx="32" cy="32" r="4" fill="currentColor"/>
-        </svg>`;
-      case "wands":
-        return `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <line x1="32" y1="54" x2="32" y2="12" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
-          <path d="M32 38 C24 35, 22 28, 27 25" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M32 28 C40 25, 42 18, 37 15" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
-          <path d="M32 8 C35 12, 36 16, 32 19 C28 16, 29 12, 32 8 Z" fill="currentColor"/>
-        </svg>`;
-      case "cups":
-        return `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M18 16 H46 L42 32 C40 38, 36 41, 32 41 C28 41, 24 38, 22 32 Z" stroke="currentColor" stroke-width="2" fill="none"/>
-          <line x1="32" y1="41" x2="32" y2="52" stroke="currentColor" stroke-width="2.2"/>
-          <path d="M22 52 H42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
-          <path d="M23 23 C27 25, 37 21, 41 24" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-        </svg>`;
-      case "swords":
-        return `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <path d="M32 8 L36 16 V42 H28 V16 Z" stroke="currentColor" stroke-width="1.8" fill="none"/>
-          <line x1="32" y1="10" x2="32" y2="42" stroke="currentColor" stroke-width="1.2"/>
-          <path d="M20 42 H44" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
-          <line x1="32" y1="42" x2="32" y2="54" stroke="currentColor" stroke-width="2.4"/>
-          <circle cx="32" cy="56" r="2.6" fill="currentColor"/>
-        </svg>`;
-      case "pentacles":
-        return `<svg viewBox="0 0 64 64" fill="none" aria-hidden="true">
-          <circle cx="32" cy="32" r="22" stroke="currentColor" stroke-width="2"/>
-          <circle cx="32" cy="32" r="18" stroke="currentColor" stroke-width="1" stroke-dasharray="2 3"/>
-          <polygon points="32,14 36.2,26.8 49.5,26.8 38.8,34.7 42.8,47.5 32,39.6 21.2,47.5 25.2,34.7 14.5,26.8 27.8,26.8" stroke="currentColor" stroke-width="1.6" fill="none"/>
-        </svg>`;
-      default:
-        return "";
-    }
+  // Deck selector
+  const deckSelect = document.getElementById("deckSelect");
+  if (deckSelect) {
+    deckSelect.value = state.deck;
+    deckSelect.addEventListener("change", () => {
+      state.deck = deckSelect.value;
+      localStorage.setItem("tarot_deck", state.deck);
+      if (state.reading) renderBoard();
+    });
   }
 
   // Theme toggle
@@ -359,11 +337,8 @@
               </div>
               <div class="slot-title">${escapeHtml(slot.position.title)}</div>
               <button type="button" class="slot-back" data-slot-idx="${i}">
-                <svg viewBox="0 0 36 36" width="38" height="38" fill="none" aria-hidden="true">
-                  <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.3"/>
-                  <polygon points="18,4 21.8,14.2 32,18 21.8,21.8 18,32 14.2,21.8 4,18 14.2,14.2" stroke="currentColor" stroke-width="1.2"/>
-                </svg>
-                <span>Nhấp để lật lá ${slot.position.index}</span>
+                <img class="slot-back-img" src="${escapeHtml(deckBackUrl())}" alt="Mặt sau lá bài Tarot" />
+                <span class="slot-back-cta">Nhấp để lật lá ${slot.position.index}</span>
               </button>
             </div>
           `;
@@ -380,9 +355,9 @@
             <div class="slot-title">${escapeHtml(slot.position.title)}</div>
             <div class="slot-revealed-static ${isRev ? "is-reversed" : ""}">
               <div class="card-plate">
+                <span class="card-numeral-badge">${escapeHtml(slot.card.numeral)}</span>
                 <div class="card-plate-art">
-                  <span class="card-numeral">${escapeHtml(slot.card.numeral)}</span>
-                  <span class="suit-sigil suit-${escapeHtml(slot.card.suit)}">${getSuitSvg(slot.card.suit)}</span>
+                  <img class="card-img" src="${escapeHtml(cardImgUrl(slot.card))}" alt="${escapeHtml(slot.card.nameVi)} (${escapeHtml(slot.card.nameEn)})" />
                 </div>
               </div>
               <h4 class="card-name-vi">${escapeHtml(slot.card.nameVi)}</h4>

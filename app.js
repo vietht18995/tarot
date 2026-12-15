@@ -10,11 +10,20 @@
     filter: "all",
     search: "",
     orientation: "upright",
+    deck: localStorage.getItem("tarot_deck") || "soimoi",
     modalCardIndex: 0,
     modalOrientation: "upright",
     filteredCards: [...CARDS],
     drawnReading: null
   };
+
+  function cardImgUrl(card) {
+    return `images/decks/${state.deck}/${card.id}.webp`;
+  }
+
+  function deckBackUrl() {
+    return `images/decks/${state.deck}/back.webp`;
+  }
 
   // Bespoke inline SVG suit sigils
   function getSuitSvg(suit) {
@@ -168,6 +177,19 @@
     renderCardsGrid();
   }
 
+  // Deck selector
+  const deckSelect = document.getElementById("deckSelect");
+  if (deckSelect) {
+    deckSelect.value = state.deck;
+    deckSelect.addEventListener("change", () => {
+      state.deck = deckSelect.value;
+      localStorage.setItem("tarot_deck", state.deck);
+      renderCardsGrid();
+      if (!modal.hidden) renderModal();
+      if (state.drawnReading) renderDrawnBoard();
+    });
+  }
+
   function renderCardsGrid() {
     const isRev = state.orientation === "reversed";
     resultsCountText.textContent = `Đang hiển thị ${state.filteredCards.length} / ${CARDS.length} lá bài (${isRev ? "Nghĩa Ngược" : "Nghĩa Xuôi"})`;
@@ -185,9 +207,9 @@
         return `
           <button type="button" class="tarot-card ${isRev ? "is-reversed" : ""}" data-card-index="${card.index}">
             <div class="card-plate">
+              <span class="card-numeral-badge">${escapeHtml(card.numeral)}</span>
               <div class="card-plate-art">
-                <span class="card-numeral">${escapeHtml(card.numeral)}</span>
-                <span class="suit-sigil suit-${escapeHtml(card.suit)}">${getSuitSvg(card.suit)}</span>
+                <img class="card-img" src="${escapeHtml(cardImgUrl(card))}" alt="${escapeHtml(card.nameVi)} (${escapeHtml(card.nameEn)})" loading="lazy" />
               </div>
             </div>
             <div class="card-header-meta">
@@ -290,9 +312,9 @@
 
     modalCardPlate.classList.toggle("is-reversed", isRev);
     modalCardPlate.innerHTML = `
+      <span class="card-numeral-badge">${escapeHtml(card.numeral)}</span>
       <div class="card-plate-art">
-        <span class="card-numeral">${escapeHtml(card.numeral)}</span>
-        <span class="suit-sigil suit-${escapeHtml(card.suit)}">${getSuitSvg(card.suit)}</span>
+        <img class="card-img" src="${escapeHtml(cardImgUrl(card))}" alt="${escapeHtml(card.nameVi)} (${escapeHtml(card.nameEn)})" />
       </div>
     `;
 
@@ -657,11 +679,8 @@
               </div>
               <div class="slot-title">${escapeHtml(slot.position.title)}</div>
               <button type="button" class="slot-back" data-slot-idx="${i}">
-                <svg viewBox="0 0 36 36" width="38" height="38" fill="none" aria-hidden="true">
-                  <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.3"/>
-                  <polygon points="18,4 21.8,14.2 32,18 21.8,21.8 18,32 14.2,21.8 4,18 14.2,14.2" stroke="currentColor" stroke-width="1.2"/>
-                </svg>
-                <span>Nhấp để lật lá bài</span>
+                <img class="slot-back-img" src="${escapeHtml(deckBackUrl())}" alt="Mặt sau lá bài Tarot" />
+                <span class="slot-back-cta">Nhấp để lật lá bài</span>
               </button>
             </div>
           `;
@@ -678,9 +697,9 @@
             <div class="slot-title">${escapeHtml(slot.position.title)}</div>
             <button type="button" class="slot-revealed-btn ${isRev ? "is-reversed" : ""}" data-card-index="${slot.card.index}" data-orientation="${slot.orientation}">
               <div class="card-plate">
+                <span class="card-numeral-badge">${escapeHtml(slot.card.numeral)}</span>
                 <div class="card-plate-art">
-                  <span class="card-numeral">${escapeHtml(slot.card.numeral)}</span>
-                  <span class="suit-sigil suit-${escapeHtml(slot.card.suit)}">${getSuitSvg(slot.card.suit)}</span>
+                  <img class="card-img" src="${escapeHtml(cardImgUrl(slot.card))}" alt="${escapeHtml(slot.card.nameVi)} (${escapeHtml(slot.card.nameEn)})" />
                 </div>
               </div>
               <h4 class="card-name-vi">${escapeHtml(slot.card.nameVi)}</h4>

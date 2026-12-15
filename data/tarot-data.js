@@ -3440,3 +3440,24 @@ window.TAROT_SPREADS = [
     ]
   }
 ];
+
+window.TAROT_DECKS = [
+  {
+    id: "soimoi",
+    name: "Soimoi Nghệ Thuật",
+    subtitle: "Minh họa hiện đại · Mặt sau Kintsugi vàng kim",
+    license: "CC BY 4.0 · Mike Koz"
+  },
+  {
+    id: "rws",
+    name: "Rider-Waite-Smith 1909",
+    subtitle: "Chuẩn cổ điển Pamela Colman Smith · Hoa hồng & Bách hợp",
+    license: "Public Domain"
+  },
+  {
+    id: "marseille",
+    name: "Tarot de Marseille",
+    subtitle: "Khắc gỗ cổ điển Pháp · Phong cách Phục Hưng",
+    license: "Public Domain"
+  }
+];
