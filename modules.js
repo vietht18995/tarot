@@ -394,127 +394,22 @@
     renderBoard();
   });
 
-  function getDomainReading(card, orientation, domain) {
-    const side = orientation === "reversed" ? card.reversed : card.upright;
-    if (domain === "love") return side.love;
-    if (domain === "career") return side.career;
-    return side.overview;
-  }
-
   function renderVerdict(mod) {
     const { slots, question } = state.reading;
     modVerdictPanel.hidden = false;
 
-    verdictTitle.textContent = `Luận Giải: ${mod.title} (${slots.length} lá)`;
-    verdictQuestion.textContent = `Câu hỏi: “${question}”`;
-
-    // Big picture scan
-    const majorsCount = slots.filter((s) => s.card.arcana === "major").length;
-    const courtCount = slots.filter((s) => s.card.arcana === "minor" && s.card.number >= 11).length;
-    const revCount = slots.filter((s) => s.orientation === "reversed").length;
-
-    const elCounts = { fire: 0, water: 0, air: 0, earth: 0 };
-    slots.forEach((s) => {
-      if (elCounts[s.card.elementKey] !== undefined) elCounts[s.card.elementKey]++;
+    const result = window.TarotInterpreter.synthesizeReading({
+      question,
+      spreadTitle: `Module: ${mod.title}`,
+      slots,
+      domainHint: mod.domain
     });
 
-    const elLabels = {
-      fire: "Lửa (Hành động & Đam mê)",
-      water: "Nước (Cảm xúc & Trực giác)",
-      air: "Khí (Lý trí & Giao tiếp)",
-      earth: "Đất (Thực tế & Tiền bạc)"
-    };
-    const dominantEl = Object.entries(elCounts).sort((a, b) => b[1] - a[1])[0];
-
-    let missingInsight = "";
-    if (slots.length >= 3) {
-      if (mod.id === "love" && elCounts.water === 0) {
-        missingInsight = "Vắng mặt bộ Cốc (Nước): hai người đang xử lý kết nối bằng lý trí, trách nhiệm hoặc hành động thực tế nhiều hơn là sự mềm mại cảm xúc.";
-      } else if ((mod.id === "career" || mod.id === "finance") && elCounts.earth === 0) {
-        missingInsight = "Vắng mặt bộ Tiền (Đất): có nhiều ý tưởng, cảm xúc hoặc suy tính, nhưng cần chuyển nhanh sang kế hoạch con số và hành động cụ thể.";
-      } else if (elCounts.air === 0) {
-        missingInsight = "Vắng mặt bộ Kiếm (Khí): tình huống đang đi theo cảm nhận hoặc thói quen — hãy dành thời gian phân tích khách quan trước khi chốt.";
-      } else if (elCounts.fire === 0) {
-        missingInsight = "Vắng mặt bộ Gậy (Lửa): thiếu xung lực hành động táo bạo; tiến độ có xu hướng chậm hoặc thụ động chờ đợi.";
-      }
-    }
-
-    const arcanaVerdict =
-      majorsCount >= Math.ceil(slots.length / 2)
-        ? "Chứa nhiều lá Ẩn Chính: đây là bài học lớn hoặc bước ngoặt quan trọng cần nhìn nhận sâu sắc, không nên xử lý vội vàng."
-        : "Phần lớn là lá Ẩn Phụ: tình huống hoàn toàn nằm trong tầm kiểm soát thực tế nếu bạn chủ động điều chỉnh.";
-
-    const courtNote =
-      courtCount >= 2
-        ? ` Xuất hiện ${courtCount} lá Hoàng Gia cho thấy vấn đề chịu ảnh hưởng lớn từ tính cách hoặc sự tham gia của những người cụ thể.`
-        : "";
-
-    verdictBigPicture.innerHTML = `
-      <div class="stat-box">
-        <h4>1. Khung Ẩn Chính / Ẩn Phụ</h4>
-        <p><strong>${majorsCount}</strong> Ẩn Chính · <strong>${slots.length - majorsCount}</strong> Ẩn Phụ. ${arcanaVerdict}${courtNote}</p>
-      </div>
-      <div class="stat-box">
-        <h4>2. Cân Bằng 4 Nguyên Tố</h4>
-        <p>Lửa: ${elCounts.fire} · Nước: ${elCounts.water} · Khí: ${elCounts.air} · Đất: ${elCounts.earth}.<br>Nổi trội: <strong>${elLabels[dominantEl[0]]}</strong>.</p>
-      </div>
-      <div class="stat-box">
-        <h4>3. Điểm Mù &amp; Chiều Lá</h4>
-        <p><strong>${slots.length - revCount}</strong> Xuôi · <strong>${revCount}</strong> Ngược. ${missingInsight || "Các nguyên tố phân bổ tương đối hài hòa."}</p>
-      </div>
-    `;
-
-    // Build causal narrative verdict
-    const s0 = slots[0];
-    const last = slots[slots.length - 1];
-    const s0Phrase = `${s0.card.nameVi} (${s0.orientation === "reversed" ? "Ngược" : "Xuôi"})`;
-    const lastPhrase = `${last.card.nameVi} (${last.orientation === "reversed" ? "Ngược" : "Xuôi"})`;
-    const s0Kw = (s0.orientation === "reversed" ? s0.card.keywordsRev : s0.card.keywordsUp).slice(0, 2).join(" & ").toLowerCase();
-    const lastKw = (last.orientation === "reversed" ? last.card.keywordsRev : last.card.keywordsUp).slice(0, 2).join(" & ").toLowerCase();
-    const finalAdvice = (last.orientation === "reversed" ? last.card.reversed.advice : last.card.upright.advice);
-
-    let storyParagraph = "";
-    if (slots.length === 1) {
-      storyParagraph = `Hôm nay năng lượng chủ đạo xoay quanh lá <strong>${escapeHtml(s0Phrase)}</strong> với trọng tâm là <em>${escapeHtml(s0Kw)}</em>. ${escapeHtml(getDomainReading(s0.card, s0.orientation, mod.domain))}`;
-    } else if (mod.id === "decision") {
-      const a2 = slots[2];
-      const b2 = slots[4];
-      const aKw = (a2.orientation === "reversed" ? a2.card.keywordsRev : a2.card.keywordsUp).slice(0, 2).join(", ").toLowerCase();
-      const bKw = (b2.orientation === "reversed" ? b2.card.keywordsRev : b2.card.keywordsUp).slice(0, 2).join(", ").toLowerCase();
-      storyParagraph = `Gốc rễ của ngã rẽ này nằm ở <strong>${escapeHtml(s0Phrase)}</strong> (<em>${escapeHtml(s0Kw)}</em>). Nếu nghiêng về <strong>Phương án A</strong>, kết quả hướng tới <strong>${escapeHtml(a2.card.nameVi)}</strong> (<em>${escapeHtml(aKw)}</em>); còn nếu chọn <strong>Phương án B</strong>, đích đến mang sắc thái <strong>${escapeHtml(b2.card.nameVi)}</strong> (<em>${escapeHtml(bKw)}</em>). Hãy đối chiếu xem kết quả nào khớp hơn với giá trị dài hạn của bạn.`;
-    } else {
-      const mid = slots[1];
-      const midPhrase = `${mid.card.nameVi} (${mid.orientation === "reversed" ? "Ngược" : "Xuôi"})`;
-      const midKw = (mid.orientation === "reversed" ? mid.card.keywordsRev : mid.card.keywordsUp).slice(0, 2).join(" & ").toLowerCase();
-      storyParagraph = `Khởi điểm từ <strong>${escapeHtml(s0.position.title)}</strong> với lá <strong>${escapeHtml(s0Phrase)}</strong> (<em>${escapeHtml(s0Kw)}</em>), dòng năng lượng đi qua điểm nhấn tại <strong>${escapeHtml(mid.position.title)}</strong> là <strong>${escapeHtml(midPhrase)}</strong> (<em>${escapeHtml(midKw)}</em>), và mở ra xu hướng ở vị trí cuối cùng <strong>${escapeHtml(lastPhrase)}</strong> (<em>${escapeHtml(lastKw)}</em>).`;
-    }
-
-    verdictNarrative.innerHTML = `
-      <h3>Lời Phán Kết Nối Câu Chuyện</h3>
-      <p>${storyParagraph}</p>
-      <p class="verdict-action"><strong>Bước hành động gợi ý ngay:</strong> ${escapeHtml(finalAdvice)}</p>
-    `;
-
-    // Detailed per-position breakdown tailored to domain
-    verdictPositions.innerHTML = slots
-      .map((slot) => {
-        const isRev = slot.orientation === "reversed";
-        const domainText = getDomainReading(slot.card, slot.orientation, mod.domain);
-        const advice = isRev ? slot.card.reversed.advice : slot.card.upright.advice;
-        const kws = isRev ? slot.card.keywordsRev : slot.card.keywordsUp;
-        return `
-          <div class="synth-item">
-            <div class="synth-item-head">
-              <h4>${slot.position.index}. ${escapeHtml(slot.position.title)} — ${escapeHtml(slot.card.nameVi)} (${escapeHtml(slot.card.nameEn)})</h4>
-              <span class="el-pill el-${escapeHtml(slot.card.elementKey)}">${isRev ? "Ngược · Reversed" : "Xuôi · Upright"}</span>
-            </div>
-            <p><em>Vai trò vị trí:</em> ${escapeHtml(slot.position.role)} · <em>Từ khóa:</em> ${escapeHtml(kws.slice(0, 4).join(", "))}</p>
-            <p><strong>Luận giải theo chủ đề “${escapeHtml(mod.title)}”:</strong> ${escapeHtml(domainText)}</p>
-            <p><strong>Lời khuyên:</strong> ${escapeHtml(advice)}</p>
-          </div>
-        `;
-      })
-      .join("");
+    verdictTitle.textContent = `Luận Giải: ${mod.title} (${slots.length} lá)`;
+    verdictQuestion.textContent = result.questionLine;
+    verdictNarrative.innerHTML = result.directAnswerHtml;
+    verdictBigPicture.innerHTML = result.bigPictureHtml;
+    verdictPositions.innerHTML = result.positionsHtml;
 
     modVerdictPanel.scrollIntoView({ behavior: "smooth", block: "nearest" });
   }

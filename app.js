@@ -747,63 +747,17 @@
     const { spread, question, slots } = state.drawnReading;
     synthesisPanel.hidden = false;
 
-    synthesisQuestion.textContent = question
-      ? `Câu hỏi: “${question}” — Trải bài: ${spread.nameVi}`
-      : `Trải bài: ${spread.nameVi} (${spread.count} lá)`;
-
-    const majorsCount = slots.filter((s) => s.card.arcana === "major").length;
-    const revCount = slots.filter((s) => s.orientation === "reversed").length;
-
-    const elCounts = { fire: 0, water: 0, air: 0, earth: 0 };
-    slots.forEach((s) => {
-      if (elCounts[s.card.elementKey] !== undefined) elCounts[s.card.elementKey]++;
+    const result = window.TarotInterpreter.synthesizeReading({
+      question,
+      spreadTitle: `Trải bài: ${spread.nameVi}`,
+      slots,
+      domainHint: "overview"
     });
 
-    const elNames = {
-      fire: "Lửa (Hành động)",
-      water: "Nước (Cảm xúc)",
-      air: "Khí (Tư duy)",
-      earth: "Đất (Thực tế)"
-    };
-
-    const topEl = Object.entries(elCounts).sort((a, b) => b[1] - a[1])[0];
-    const arcanaNote =
-      majorsCount >= Math.ceil(slots.length / 2)
-        ? "Nhiều lá Ẩn Chính: tình huống mang tính bước ngoặt lớn và bài học tâm thức quan trọng."
-        : "Phần lớn là Ẩn Phụ: tình huống đời thường, bạn có nhiều quyền chủ động điều chỉnh qua hành động.";
-
-    synthesisStats.innerHTML = `
-      <div class="stat-box">
-        <h4>Tỷ lệ Ẩn Chính / Ẩn Phụ</h4>
-        <p><strong>${majorsCount}</strong> Ẩn Chính · <strong>${slots.length - majorsCount}</strong> Ẩn Phụ. ${arcanaNote}</p>
-      </div>
-      <div class="stat-box">
-        <h4>Cân bằng 4 Nguyên tố</h4>
-        <p>Lửa: ${elCounts.fire} · Nước: ${elCounts.water} · Khí: ${elCounts.air} · Đất: ${elCounts.earth}.<br>Nổi trội: <strong>${elNames[topEl[0]]}</strong>.</p>
-      </div>
-      <div class="stat-box">
-        <h4>Chiều năng lượng</h4>
-        <p><strong>${slots.length - revCount}</strong> lá Xuôi · <strong>${revCount}</strong> lá Ngược.${revCount > slots.length / 2 ? " Có nhiều năng lượng cần xử lý ở nội tâm hoặc tháo gỡ tắc nghẽn." : ""}</p>
-      </div>
-    `;
-
-    synthesisDetails.innerHTML = slots
-      .map((slot) => {
-        const isRev = slot.orientation === "reversed";
-        const reading = isRev ? slot.card.reversed : slot.card.upright;
-        return `
-          <div class="synth-item">
-            <div class="synth-item-head">
-              <h4>${slot.position.index}. ${escapeHtml(slot.position.title)} — ${escapeHtml(slot.card.nameVi)} (${escapeHtml(slot.card.nameEn)})</h4>
-              <span class="el-pill el-${escapeHtml(slot.card.elementKey)}">${isRev ? "Ngược · Reversed" : "Xuôi · Upright"}</span>
-            </div>
-            <p><em>Vai trò vị trí:</em> ${escapeHtml(slot.position.meaning)}</p>
-            <p><strong>Thông điệp:</strong> ${escapeHtml(reading.overview)}</p>
-            <p><strong>Lời khuyên:</strong> ${escapeHtml(reading.advice)}</p>
-          </div>
-        `;
-      })
-      .join("");
+    synthesisQuestion.textContent = result.questionLine;
+    document.getElementById("synthesisDirectAnswer").innerHTML = result.directAnswerHtml;
+    synthesisStats.innerHTML = result.bigPictureHtml;
+    synthesisDetails.innerHTML = result.positionsHtml;
   }
 
   // Initialize
