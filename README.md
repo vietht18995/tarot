@@ -24,3 +24,4 @@ Kho lưu trữ toàn diện kiến thức Tarot bằng **tiếng Việt** (kèm 
 - **Bách Khoa 78 Lá:** Tìm kiếm tức thì, lọc theo bộ/nhóm, xem chi tiết hai chiều Xuôi (Upright) & Ngược (Reversed), biểu tượng RWS và chiêm tinh.
 - **Nguyên Lý & Học Thuật:** Hành trình 3 tầng của The Fool, công cụ kiểm tra Tương tác Nguyên tố (*Elemental Dignities*), ma trận Số học & Hoàng gia.
 - **Phòng Thực Hành Trải Bài:** Hỗ trợ 5 trải bài kinh điển (1 lá, 3 lá Thời gian, 3 lá Hành động, 5 lá Lựa chọn, 10 lá Celtic Cross) kèm phân tích tự động cân bằng Nguyên tố và tỷ lệ Ẩn Chính/Ẩn Phụ.
+- **Bốc Bài Theo Nhu Cầu (`modules.html`):** Chia thành 8 module thực tế (Định hướng trong ngày, Tình yêu & Kết nối, Công việc & Sự nghiệp, Tài chính & Đầu tư, Ngã rẽ quyết định, Gỡ rối & Chữa lành, Học tập & Phát triển, Tổng quan 90 ngày) kèm bản **Phán Tổng Hợp 5 Bước**.

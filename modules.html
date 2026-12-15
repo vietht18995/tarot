@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bốc Bài Theo Nhu Cầu · 8 Module Thực Hành Tarot</title>
+  <meta name="description" content="Chọn đúng vấn đề bạn đang cần giải đáp (Tình yêu, Công việc, Tài chính, Ra quyết định, Chữa lành...) và rút bài Tarot kèm phân tích tổng hợp theo phương pháp 5 bước." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23f5f0e5' stroke='%238c601c' stroke-width='2'/%3E%3Cpolygon points='18,4 21.8,14.2 32,18 21.8,21.8 18,32 14.2,21.8 4,18 14.2,14.2' fill='none' stroke='%238c601c' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='3' fill='%238c601c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.25"/>
+            <polygon points="18,4 21.8,14.2 32,18 21.8,21.8 18,32 14.2,21.8 4,18 14.2,14.2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+            <circle cx="18" cy="18" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Tarot Compendium</span>
+          <span class="brand-sub">Bốc Bài Theo Nhu Cầu · Phương Pháp 5 Bước</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng trang">
+        <a href="index.html" class="nav-btn" style="text-decoration:none">Bách Khoa 78 Lá</a>
+        <a href="modules.html" class="nav-btn is-active" style="text-decoration:none" aria-current="page">Module Theo Nhu Cầu</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" aria-label="Chuyển giao diện sáng tối">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span class="theme-label" id="themeLabel">Đêm tĩnh lặng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <section class="hero-banner">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Cần Việc Gì · Chọn Đúng Module Đó Để Bốc Bài</p>
+          <h1>Trải Bài &amp; Luận Giải Theo Từng Nhu Cầu</h1>
+          <p class="hero-lead">
+            Mỗi tình huống cuộc sống cần một bố cục vị trí và lăng kính đọc khác nhau. Chọn chủ đề bạn đang quan tâm, đặt câu hỏi mở, rút bài và nhận bản <strong>“Phán Tổng Hợp”</strong> theo quy trình 5 bước chuẩn xác.
+          </p>
+        </div>
+        <dl class="hero-metrics" aria-label="Quy trình đọc bài">
+          <div class="metric-item">
+            <dt>Module</dt>
+            <dd>8</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Bộ bài</dt>
+            <dd>78</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Phương pháp</dt>
+            <dd>5 Bước</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <section class="view-section">
+      <div class="container">
+        <!-- STEP 1: SELECT LIFE NEED MODULE -->
+        <div class="module-step-head">
+          <span class="step-tag">Bước 1</span>
+          <h2>Bạn đang cần Tarot soi chiếu việc gì?</h2>
+        </div>
+
+        <div id="moduleGrid" class="module-grid" role="radiogroup" aria-label="Chọn module nhu cầu Tarot"></div>
+
+        <!-- STEP 2: QUESTION & SHUFFLE CONTROLS -->
+        <div id="moduleWorkspace" class="reading-setup module-workspace">
+          <div class="setup-header">
+            <p class="eyebrow" id="activeModuleTag"></p>
+            <h2 id="activeModuleTitle"></h2>
+            <p id="activeModuleDesc"></p>
+          </div>
+
+          <div class="module-positions-preview" id="activePositionsPreview"></div>
+
+          <div class="setup-grid">
+            <div class="setup-field">
+              <label for="modQuestionInput">Câu hỏi mở của bạn (nhập riêng hoặc chọn gợi ý bên cạnh)</label>
+              <input
+                type="text"
+                id="modQuestionInput"
+                placeholder="Nhập câu hỏi bắt đầu bằng 'Điều gì...', 'Như thế nào...'..."
+              />
+              <p class="field-hint">Mẹo: Câu hỏi mở tập trung vào hành động của chính bạn sẽ giúp bài phán rõ ràng và thực tế nhất.</p>
+            </div>
+
+            <div class="setup-field">
+              <label>Gợi ý câu hỏi chuẩn cho module này</label>
+              <div id="modQuestionPresets" class="question-presets"></div>
+            </div>
+          </div>
+
+          <div class="setup-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" id="modAllowReversed" checked />
+              <span>Cho phép lá Ngược (Reversed — đọc theo tắc nghẽn / nội tâm / quá mức)</span>
+            </label>
+
+            <div class="action-buttons">
+              <button type="button" class="btn-primary" id="modDrawBtn">Xào Bộ 78 Lá &amp; Rút Bài</button>
+              <button type="button" class="btn-secondary" id="modRevealAllBtn" hidden>Lật Tất Cả &amp; Phán</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3: DRAWN CARDS -->
+        <div id="modStage" class="spread-stage">
+          <div class="stage-placeholder" id="modPlaceholder">
+            <p>Chọn một module phía trên, nghĩ về vấn đề của bạn rồi nhấn <strong>“Xào Bộ 78 Lá &amp; Rút Bài”</strong>.</p>
+          </div>
+          <div id="modBoard" class="drawn-cards-board" hidden></div>
+        </div>
+
+        <!-- STEP 4: 5-STEP VERDICT SYNTHESIS -->
+        <div id="modVerdictPanel" class="synthesis-panel" hidden>
+          <div class="synthesis-header">
+            <p class="eyebrow">Bước 3–5 · Bản Luận Giải Theo Phương Pháp 5 Bước</p>
+            <h3 id="verdictTitle">Phán Tổng Hợp Cho Trải Bài</h3>
+            <p id="verdictQuestion" class="synthesis-question"></p>
+          </div>
+
+          <div id="verdictBigPicture" class="synthesis-stats"></div>
+
+          <article class="verdict-narrative-box" id="verdictNarrative"></article>
+
+          <div id="verdictPositions" class="synthesis-details"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Tarot Compendium</strong> · Hệ thống trải bài theo nhu cầu thực tế.</p>
+      <p class="footer-note">Tarot phản chiếu xu hướng năng lượng hiện tại — quyết định và hành động cuối cùng luôn nằm ở bạn.</p>
+    </div>
+  </footer>
+
+  <script src="data/tarot-data.js"></script>
+  <script src="modules.js"></script>
+</body>
+</html>
