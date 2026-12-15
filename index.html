@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bách Khoa Toàn Thư Tarot · 78 Lá Bài &amp; Học Thuật Rider-Waite-Smith</title>
+  <meta name="description" content="Kho kiến thức toàn diện về Tarot chuẩn Rider-Waite-Smith: tra cứu 78 lá bài xuôi/ngược, hành trình The Fool, 4 nguyên tố, số học, hoàng gia và phòng trải bài thực hành tương tác." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Ccircle cx='18' cy='18' r='16' fill='%23f5f0e5' stroke='%238c601c' stroke-width='2'/%3E%3Cpolygon points='18,4 21.8,14.2 32,18 21.8,21.8 18,32 14.2,21.8 4,18 14.2,14.2' fill='none' stroke='%238c601c' stroke-width='1.5'/%3E%3Ccircle cx='18' cy='18' r='3' fill='%238c601c'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#encyclopedia" class="brand" id="brandHome">
+        <span class="brand-sigil" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="34" height="34" fill="none">
+            <circle cx="18" cy="18" r="15.5" stroke="currentColor" stroke-width="1.25"/>
+            <polygon points="18,4 21.8,14.2 32,18 21.8,21.8 18,32 14.2,21.8 4,18 14.2,14.2" stroke="currentColor" stroke-width="1.2" fill="none"/>
+            <circle cx="18" cy="18" r="3" fill="currentColor"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-title">Tarot Compendium</span>
+          <span class="brand-sub">Bách Khoa 78 Lá · Rider-Waite-Smith</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Điều hướng chính">
+        <button type="button" class="nav-btn is-active" data-view="encyclopedia" id="navEncyclopedia">
+          Bách Khoa 78 Lá
+        </button>
+        <button type="button" class="nav-btn" data-view="foundations" id="navFoundations">
+          Nguyên Lý &amp; Học Thuật
+        </button>
+        <button type="button" class="nav-btn" data-view="reading" id="navReading">
+          Phòng Trải Bài
+        </button>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-toggle" id="themeToggle" title="Chuyển chế độ Sáng / Đêm Tĩnh Lặng" aria-label="Chuyển giao diện sáng tối">
+          <span id="themeIcon" aria-hidden="true">☾</span>
+          <span class="theme-label" id="themeLabel">Đêm tĩnh lặng</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-content">
+    <!-- Hero Intro Strip -->
+    <section class="hero-banner">
+      <div class="container hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Cẩm Nang Tra Cứu &amp; Chiêm Nghiệm Toàn Diện</p>
+          <h1>Toàn Bộ Kiến Thức Tarot Chuẩn 78 Lá</h1>
+          <p class="hero-lead">
+            Tra cứu đầy đủ ý nghĩa xuôi &amp; ngược của 22 lá Ẩn Chính và 56 lá Ẩn Phụ, nắm vững 4 nguyên tố, số học, lá Hoàng Gia và thực hành 5 trải bài kinh điển.
+          </p>
+        </div>
+        <dl class="hero-metrics" aria-label="Thống kê kho kiến thức">
+          <div class="metric-item">
+            <dt>Tổng số lá</dt>
+            <dd>78</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Ẩn Chính</dt>
+            <dd>22</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Ẩn Phụ</dt>
+            <dd>56</dd>
+          </div>
+          <div class="metric-item">
+            <dt>Trải bài mẫu</dt>
+            <dd>5</dd>
+          </div>
+        </dl>
+      </div>
+    </section>
+
+    <!-- VIEW 1: 78-CARD ENCYCLOPEDIA -->
+    <section id="view-encyclopedia" class="view-section is-active" aria-labelledby="navEncyclopedia">
+      <div class="container">
+        <div class="toolbar" role="search">
+          <div class="search-wrap">
+            <label for="cardSearch" class="sr-only">Tìm kiếm lá bài Tarot</label>
+            <input
+              type="search"
+              id="cardSearch"
+              class="search-input"
+              placeholder="Tìm tên lá bài (vd: The Fool, Kẻ Khờ, 3 Kiếm), từ khóa hoặc cung hoàng đạo..."
+              autocomplete="off"
+            />
+            <button type="button" id="clearSearch" class="clear-search" hidden aria-label="Xóa tìm kiếm">✕</button>
+          </div>
+
+          <div class="orientation-switch" role="group" aria-label="Chế độ xem nhanh trên thẻ">
+            <button type="button" class="orient-btn is-active" data-orientation="upright" id="orientUpright">Xem nghĩa Xuôi</button>
+            <button type="button" class="orient-btn" data-orientation="reversed" id="orientReversed">Xem nghĩa Ngược</button>
+          </div>
+        </div>
+
+        <div class="filter-bar" role="tablist" aria-label="Lọc theo nhóm lá bài">
+          <button type="button" class="filter-chip is-active" data-filter="all" id="filterAll">Tất cả <span class="chip-count">78</span></button>
+          <button type="button" class="filter-chip" data-filter="major" id="filterMajor">Ẩn Chính <span class="chip-count">22</span></button>
+          <button type="button" class="filter-chip" data-filter="wands" id="filterWands">Bộ Gậy · Lửa <span class="chip-count">14</span></button>
+          <button type="button" class="filter-chip" data-filter="cups" id="filterCups">Bộ Cốc · Nước <span class="chip-count">14</span></button>
+          <button type="button" class="filter-chip" data-filter="swords" id="filterSwords">Bộ Kiếm · Khí <span class="chip-count">14</span></button>
+          <button type="button" class="filter-chip" data-filter="pentacles" id="filterPentacles">Bộ Tiền · Đất <span class="chip-count">14</span></button>
+          <button type="button" class="filter-chip" data-filter="court" id="filterCourt">Hoàng Gia <span class="chip-count">16</span></button>
+          <button type="button" class="filter-chip" data-filter="pips" id="filterPips">Số Ace–10 <span class="chip-count">40</span></button>
+        </div>
+
+        <div class="results-meta">
+          <p id="resultsCountText">Đang hiển thị 78 / 78 lá bài</p>
+        </div>
+
+        <div id="cardsGrid" class="cards-grid" aria-live="polite"></div>
+
+        <div id="emptyState" class="empty-state" hidden>
+          <p>Không tìm thấy lá bài nào khớp với từ khóa của bạn.</p>
+          <button type="button" class="btn-secondary" id="resetFiltersBtn">Hiển thị lại toàn bộ 78 lá</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FOUNDATIONS & THEORY -->
+    <section id="view-foundations" class="view-section" hidden aria-labelledby="navFoundations">
+      <div class="container foundations-layout">
+        <div class="subnav-tabs" role="tablist" aria-label="Chuyên đề học thuật Tarot">
+          <button type="button" class="subtab-btn is-active" data-tab="journey" id="tabJourney">Hành Trình The Fool (22 Lá)</button>
+          <button type="button" class="subtab-btn" data-tab="elements" id="tabElements">4 Nguyên Tố &amp; Tương Tác</button>
+          <button type="button" class="subtab-btn" data-tab="numerology" id="tabNumerology">Số Học (Ace–10) &amp; Hoàng Gia</button>
+          <button type="button" class="subtab-btn" data-tab="schools" id="tabSchools">Lịch Sử, Trường Phái &amp; Kỹ Thuật Đọc</button>
+        </div>
+
+        <!-- Tab 1: Fool's Journey -->
+        <div id="panel-journey" class="theory-panel is-active">
+          <div class="editorial-intro">
+            <h2>Hành Trình Của The Fool (0 → XXI)</h2>
+            <p>
+              22 lá Bộ Ẩn Chính kể câu chuyện trưởng thành của tâm thức con người qua 3 tầng phát triển. Nhấp vào bất kỳ lá nào bên dưới để mở hồ sơ giải mã chi tiết.
+            </p>
+          </div>
+          <div id="journeyStages" class="journey-stages"></div>
+        </div>
+
+        <!-- Tab 2: 4 Elements & Elemental Dignities -->
+        <div id="panel-elements" class="theory-panel" hidden>
+          <div class="editorial-intro">
+            <h2>Triết Lý 4 Nguyên Tố &amp; Công Cụ Kiểm Tra Tương Tác</h2>
+            <p>
+              Trong bộ Ẩn Phụ, mỗi chất đại diện cho một nguyên tố. Khi hai lá bài nằm cạnh nhau trong trải bài, nguyên tố của chúng sẽ hỗ trợ hoặc đối kháng nhau.
+            </p>
+          </div>
+
+          <div class="elements-grid">
+            <article class="element-card element-fire">
+              <div class="el-head">
+                <span class="el-badge">Lửa · Fire</span>
+                <h3>Bộ Gậy (Wands)</h3>
+              </div>
+              <p><strong>Tính chất:</strong> Dương, chủ động, hướng ngoại, tốc độ nhanh.</p>
+              <p><strong>Chủ đề:</strong> Đam mê, ý chí, sáng tạo, khởi nghiệp, sự nghiệp, khát vọng.</p>
+              <p class="el-motto">“Tôi khao khát, tôi hành động, tôi kiến tạo.”</p>
+            </article>
+
+            <article class="element-card element-water">
+              <div class="el-head">
+                <span class="el-badge">Nước · Water</span>
+                <h3>Bộ Cốc (Cups)</h3>
+              </div>
+              <p><strong>Tính chất:</strong> Âm, tiếp nhận, hướng nội, uyển chuyển.</p>
+              <p><strong>Chủ đề:</strong> Tình yêu, cảm xúc, trực giác, chữa lành, gia đình, nghệ thuật.</p>
+              <p class="el-motto">“Tôi cảm nhận, tôi yêu thương, tôi kết nối.”</p>
+            </article>
+
+            <article class="element-card element-air">
+              <div class="el-head">
+                <span class="el-badge">Khí · Air</span>
+                <h3>Bộ Kiếm (Swords)</h3>
+              </div>
+              <p><strong>Tính chất:</strong> Dương, sắc bén, phân tích, tốc độ rất nhanh.</p>
+              <p><strong>Chủ đề:</strong> Tư duy, ngôn từ, sự thật, công lý, quyết định, nỗi lo âu.</p>
+              <p class="el-motto">“Tôi suy nghĩ, tôi phân định, tôi nói lên sự thật.”</p>
+            </article>
+
+            <article class="element-card element-earth">
+              <div class="el-head">
+                <span class="el-badge">Đất · Earth</span>
+                <h3>Bộ Tiền (Pentacles)</h3>
+              </div>
+              <p><strong>Tính chất:</strong> Âm, ổn định, bền bỉ, thực tế.</p>
+              <p><strong>Chủ đề:</strong> Tiền bạc, công việc cụ thể, sức khỏe, kỹ năng, thành quả lâu dài.</p>
+              <p class="el-motto">“Tôi vun trồng, tôi kiên trì, tôi gặt hái.”</p>
+            </article>
+          </div>
+
+          <div class="dignity-checker">
+            <h3>Kiểm Tra Tương Tác Hai Nguyên Tố (Elemental Dignities)</h3>
+            <p class="dignity-desc">Chọn hai nguyên tố đứng cạnh nhau trong trải bài để xem mức độ cộng hưởng hay xung khắc:</p>
+            <div class="dignity-controls">
+              <div class="dignity-select-group">
+                <label for="dignityEl1">Nguyên tố thứ nhất</label>
+                <select id="dignityEl1">
+                  <option value="fire">Lửa (Wands)</option>
+                  <option value="water">Nước (Cups)</option>
+                  <option value="air">Khí (Swords)</option>
+                  <option value="earth">Đất (Pentacles)</option>
+                </select>
+              </div>
+              <span class="dignity-plus" aria-hidden="true">×</span>
+              <div class="dignity-select-group">
+                <label for="dignityEl2">Nguyên tố thứ hai</label>
+                <select id="dignityEl2">
+                  <option value="air">Khí (Swords)</option>
+                  <option value="fire">Lửa (Wands)</option>
+                  <option value="water">Nước (Cups)</option>
+                  <option value="earth">Đất (Pentacles)</option>
+                </select>
+              </div>
+            </div>
+            <div id="dignityResult" class="dignity-result"></div>
+          </div>
+        </div>
+
+        <!-- Tab 3: Numerology & Court Cards -->
+        <div id="panel-numerology" class="theory-panel" hidden>
+          <div class="editorial-intro">
+            <h2>Số Học (Ace → 10) &amp; Ma Trận 16 Lá Hoàng Gia</h2>
+            <p>
+              Kết hợp ý nghĩa con số (hoặc cấp bậc Hoàng gia) với nguyên tố của chất bài giúp bạn giải mã tức thì bất kỳ lá Ẩn Phụ nào.
+            </p>
+          </div>
+
+          <h3 class="section-subtitle">Chu kỳ Số học từ 1 (Ace) đến 10</h3>
+          <div id="numerologyList" class="numerology-grid"></div>
+
+          <h3 class="section-subtitle">Ma Trận 16 Lá Hoàng Gia (Nhấp vào ô để xem lá bài)</h3>
+          <div class="court-table-wrap">
+            <table class="court-matrix" id="courtMatrix">
+              <thead>
+                <tr>
+                  <th>Cấp bậc · Nguyên tố nội tại</th>
+                  <th>Wands (Lửa)</th>
+                  <th>Cups (Nước)</th>
+                  <th>Swords (Khí)</th>
+                  <th>Pentacles (Đất)</th>
+                </tr>
+              </thead>
+              <tbody id="courtMatrixBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Tab 4: History, Schools, Reversals & Ethics -->
+        <div id="panel-schools" class="theory-panel" hidden>
+          <div class="editorial-intro">
+            <h2>Lịch Sử, 3 Trường Phái Kinh Điển &amp; Kỹ Thuật Xem Bài</h2>
+            <p>Tổng hợp cô đọng các cột mốc lịch sử, cách tiếp cận lá ngược, nghệ thuật đặt câu hỏi và đạo đức hành nghề Tarot.</p>
+          </div>
+
+          <div class="knowledge-blocks">
+            <article class="knowledge-block">
+              <h3>So sánh 3 trường phái Tarot lớn</h3>
+              <div class="court-table-wrap">
+                <table class="court-matrix">
+                  <thead>
+                    <tr>
+                      <th>Tiêu chí</th>
+                      <th>Rider-Waite-Smith (1909)</th>
+                      <th>Thoth Tarot (1944/1969)</th>
+                      <th>Tarot de Marseille (TK XVII)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td><strong>Ẩn Phụ (2–10)</strong></td>
+                      <td>Hoạt cảnh minh họa đầy đủ 78 lá, rất dễ liên tưởng trực giác.</td>
+                      <td>Hình học trừu tượng kết hợp biểu tượng Kabbalah &amp; chiêm tinh.</td>
+                      <td>Pip cards (vẽ số lượng biểu tượng thuần túy), đọc theo số học.</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Lá VIII &amp; XI</strong></td>
+                      <td>VIII: Strength · XI: Justice</td>
+                      <td>VIII: Adjustment (Justice) · XI: Lust (Strength)</td>
+                      <td>VIII: La Justice · XI: La Force</td>
+                    </tr>
+                    <tr>
+                      <td><strong>Hoàng Gia</strong></td>
+                      <td>Page, Knight, Queen, King</td>
+                      <td>Princess, Prince, Queen, Knight</td>
+                      <td>Valet, Cavalier, Reine, Roi</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </article>
+
+            <div class="two-col-blocks">
+              <article class="knowledge-block">
+                <h3>4 Góc nhìn khi đọc Lá Ngược (Reversed)</h3>
+                <ul class="clean-list">
+                  <li><strong>Tắc nghẽn / Trì hoãn:</strong> Năng lượng của lá xuôi bị kìm giữ chưa thể hiện ra ngoài.</li>
+                  <li><strong>Hướng vào nội tâm:</strong> Năng lượng quay vào bên trong thay vì bộc lộ ra thế giới.</li>
+                  <li><strong>Quá mức hoặc thiếu hụt:</strong> Đẩy sang thái cực (quá kiểm soát hoặc quá buông thả).</li>
+                  <li><strong>Giải tỏa / Nhẹ nhàng hơn:</strong> Với lá nặng như Tower hay 10 Kiếm, lá ngược có thể báo hiệu sự thoát khỏi khủng hoảng.</li>
+                </ul>
+              </article>
+
+              <article class="knowledge-block">
+                <h3>Nghệ thuật đặt câu hỏi &amp; Đạo đức</h3>
+                <ul class="clean-list">
+                  <li><strong>Dùng câu hỏi mở:</strong> Ưu tiên <em>“Điều gì…”, “Như thế nào…”</em> thay vì câu hỏi đóng thụ động.</li>
+                  <li><strong>Tập trung vào bản thân:</strong> Hỏi về hành động và nhận thức của chính mình trong khung thời gian rõ ràng.</li>
+                  <li><strong>Không gieo nỗi sợ:</strong> Mọi lá bài (kể cả Death hay Tower) đều là công cụ nhận thức và chuyển hóa.</li>
+                  <li><strong>Tôn trọng ranh giới:</strong> Tarot không thay thế bác sĩ, luật sư hay chuyên gia tài chính.</li>
+                </ul>
+              </article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 3: INTERACTIVE SPREAD STUDIO -->
+    <section id="view-reading" class="view-section" hidden aria-labelledby="navReading">
+      <div class="container reading-layout">
+        <div class="reading-setup">
+          <div class="setup-header">
+            <h2>Phòng Thực Hành Trải Bài</h2>
+            <p>Đặt một câu hỏi mở, chọn bố cục trải bài phù hợp và lắng nghe bức tranh tổng thể từ bộ bài 78 lá.</p>
+          </div>
+
+          <div class="setup-grid">
+            <div class="setup-field">
+              <label for="spreadSelect">Chọn bố cục trải bài</label>
+              <select id="spreadSelect"></select>
+              <p id="spreadDescription" class="field-hint"></p>
+            </div>
+
+            <div class="setup-field">
+              <label for="questionInput">Câu hỏi hoặc chủ đề chiêm nghiệm (tùy chọn)</label>
+              <input
+                type="text"
+                id="questionInput"
+                placeholder="Ví dụ: Tôi cần tập trung điều gì để công việc 3 tháng tới phát triển vững vàng?"
+              />
+              <div class="question-presets" aria-label="Gợi ý câu hỏi mẫu">
+                <button type="button" class="preset-chip" data-q="Thông điệp và năng lượng tôi cần chú ý hôm nay là gì?">Năng lượng hôm nay</button>
+                <button type="button" class="preset-chip" data-q="Động lực thực sự và bước đi lành mạnh nhất cho mối quan hệ của tôi hiện tại là gì?">Tình cảm &amp; Kết nối</button>
+                <button type="button" class="preset-chip" data-q="Tôi nên điều chỉnh điều gì để bứt phá trong công việc 3 tháng tới?">Định hướng sự nghiệp</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="setup-actions">
+            <label class="checkbox-label">
+              <input type="checkbox" id="allowReversed" checked />
+              <span>Cho phép xuất hiện lá Ngược (Reversed)</span>
+            </label>
+
+            <div class="action-buttons">
+              <button type="button" class="btn-primary" id="drawSpreadBtn">Xào Bài &amp; Trải Mới</button>
+              <button type="button" class="btn-secondary" id="revealAllBtn" hidden>Lật Tất Cả</button>
+            </div>
+          </div>
+        </div>
+
+        <div id="spreadStage" class="spread-stage">
+          <div class="stage-placeholder" id="stagePlaceholder">
+            <p>Nhấn <strong>“Xào Bài &amp; Trải Mới”</strong> để bắt đầu rút bài từ bộ 78 lá đã được xào ngẫu nhiên.</p>
+          </div>
+          <div id="drawnCardsBoard" class="drawn-cards-board" hidden></div>
+        </div>
+
+        <div id="synthesisPanel" class="synthesis-panel" hidden>
+          <div class="synthesis-header">
+            <h3>Tổng Hợp Năng Lượng Trải Bài</h3>
+            <p id="synthesisQuestion" class="synthesis-question"></p>
+          </div>
+          <div id="synthesisStats" class="synthesis-stats"></div>
+          <div id="synthesisDetails" class="synthesis-details"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p><strong>Tarot Compendium</strong> · Hệ thống kiến thức 78 lá Rider-Waite-Smith bằng tiếng Việt.</p>
+      <p class="footer-note">Tarot là tấm gương soi chiếu nhận thức và trực giác — luôn giữ quyền chủ động trong mọi quyết định cuộc sống.</p>
+    </div>
+  </footer>
+
+  <!-- CARD DETAIL MODAL -->
+  <div id="cardModal" class="modal-backdrop" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitleVi">
+    <div class="modal-dialog">
+      <div class="modal-topbar">
+        <div class="modal-nav-group">
+          <button type="button" class="modal-nav-btn" id="modalPrevBtn" title="Lá trước (Mũi tên trái)">← Lá trước</button>
+          <button type="button" class="modal-nav-btn" id="modalNextBtn" title="Lá tiếp theo (Mũi tên phải)">Lá sau →</button>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng cửa sổ">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <aside class="modal-visual-col">
+          <div id="modalCardPlate" class="modal-card-plate"></div>
+          <button type="button" class="btn-flip" id="modalFlipBtn">
+            <span aria-hidden="true">↻</span> Xoay lá: <strong id="modalOrientText">Chính (Upright)</strong>
+          </button>
+          <dl class="modal-meta-list" id="modalMetaList"></dl>
+        </aside>
+
+        <div class="modal-content-col">
+          <p class="modal-suit-line" id="modalSuitLine"></p>
+          <h2 id="modalTitleVi" class="modal-title-vi"></h2>
+          <p id="modalTitleEn" class="modal-title-en"></p>
+          <p id="modalArchetype" class="modal-archetype"></p>
+
+          <div class="modal-keywords" id="modalKeywords"></div>
+
+          <div class="modal-symbolism-box">
+            <h3>Biểu tượng chuẩn Rider-Waite-Smith</h3>
+            <p id="modalSymbolism"></p>
+          </div>
+
+          <div class="modal-reading-block" id="modalReadingBlock"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data/tarot-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
